@@ -31,18 +31,14 @@ const server = http.createServer((req, res)=>{
         })
     }
     if(req.method === 'GET' && pathname === "/items" ){
-        req.on("data", (chunk)=>{
-        })
-        req.on('end', ()=>{
-            try{
-                res.writeHead(201);
-                return res.end(JSON.stringify(items))
+        try{
+            res.writeHead(201);
+            return res.end(JSON.stringify(items))
 
-            }catch(e){
-                res.writeHead(401);
-                res.end(e.message)
-            }
-        })
+        }catch(e){
+            res.writeHead(401);
+            res.end(e.message)
+        }
     }
     if(req.method === 'PATCH' && pathname === "/items" ){
         let body = "";
@@ -80,29 +76,25 @@ const server = http.createServer((req, res)=>{
         })
     }
     if(req.method === 'DELETE' && pathname === "/items" ){
-        req.on("data", (chunk)=>{
-        })
-        req.on('end', ()=>{
-            try{
-                if(!query.id) 
-                    throw new Error("ID not exist!")
-                let foundItem = false
-                items = items.filter((item)=>{
-                    if(item.id === +query.id)foundItem=true
-                    return item.id !== +query.id
-                })
+        try{
+            if(!query.id) 
+                throw new Error("ID not exist!")
+            let foundItem = false
+            items = items.filter((item)=>{
+                if(item.id === +query.id)foundItem=true
+                return item.id !== +query.id
+            })
 
-                if(!foundItem)
-                    throw new Error("Item not found")
+            if(!foundItem)
+                throw new Error("Item not found")
 
-                res.writeHead(201);
-                res.end(JSON.stringify({'succsess':'Item was Deleted successfully!'}))
+            res.writeHead(201);
+            res.end(JSON.stringify({'succsess':'Item was Deleted successfully!'}))
 
-            }catch(e){
-                res.writeHead(401);
-                res.end(e.message)
-            }
-        })
+        }catch(e){
+            res.writeHead(401);
+            res.end(e.message)
+        }
     }
 })
 
